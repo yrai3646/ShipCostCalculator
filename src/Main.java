@@ -1,31 +1,28 @@
-import java.util.Scanner;
+ public class Main {
 
-public class Main {
-    public class ShipCostCalculator {
+    public static void main(String[] args) {
 
-        public static void main(String[] args) {
-
-            Scanner scanner = new Scanner(System.in);
-            double shippingcost;
+        Scanner input = new Scanner(System.in);
 
 
-            System.out.print("Enter your item price: $");
-            double price = Double.parseDouble(scanner.nextLine());
-            System.out.println(price);
+        System.out.print("Enter your item price: $");
+        double shippingcost;
+        double price;
 
-            if (price >= 100) {
-                shippingcost = 0.0;
 
-            }
-            else
-            {
-                shippingcost = price * 0.02;
+        price = input.nextDouble();
 
-            }
-            double totalPrice = price + shippingcost;
-
-            System.out.println("The shipping cost is: $"+ shippingcost);
-            System.out.printf("The total price is:    $%.2f%n", totalPrice);
-
+        if (price >= 100) {
+            shippingcost = 0.0;                      // free shipping
+        } else {
+            shippingcost = price * 0.02;        // 2% shipping
         }
+
+        double totalPrice = price + shippingcost;
+
+        System.out.println("The shipping cost is: $" + shippingcost);
+        System.out.printf("The total price is:    $%.2f%n", totalPrice);
+
     }
+
+}
